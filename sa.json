@@ -1,0 +1,12 @@
+{
+  "type": "service_account",
+  "project_id": "inventory-management-sys-f1f56",
+  "private_key_id": "a25973f11318edb9d0130e5ace2a89fa6930e664",
+  "private_key": "-----BEGIN PRIVATE KEY-----\nMIIEvQIBADANBgkqhkiG9w0BAQEFAASCBKcwggSjAgEAAoIBAQDJGMtpEdnLqBDW\nlH+2Oa+gDXm1LcruPY0lEQRVD4ysq4qkfLgU9vW3g48G6Fn9i8KmWj8UZ8ajvUig\n+70CKb4W9jI578mCiYk/LEl5sl4qvz0udEqmYoZZNu38Z7rksZRM9HHK6pRh/UhL\nseIXvVURh0/Fy4uujrNKPbBuTfM9JoRbIWT0dimbIHnbutZDIhJZu+kEezsidHlh\nv3CiMb/mY2cJCnw4k8uW6V/VB/ES+zVHvajPNH8k709GFSK4ZLCiu2K7GPgB71z9\nG+p5vgZzH/QyKNzNH4kTKZXsprQ/wYW4zAGR9g+zxDaGuDJQsjkFpcVHHlQU1vFY\n3aBVs+inAgMBAAECggEAOX+D5ZJrjh4LVndWPtGmpCJGOuYRgGYL/d2sOe/8voA7\n34Ujkyb7odGVaxmzZVn5OVxTbe+wLbAY3KKt67jot6MEQGmN2eueWPg+N/QmlZ1h\njm9Eyucf19FrYYB9QRd/OjOod6bz70Ke0bnWVghWEvF3/yuQUERQAjm6QQe7tS9U\n3aRmKUTps4s01z9NYfSAdeuMKzt7nn07emTVLwQ5AJiu23hDUxxOv0RF78/Nejn/\nsdDUys7bJjJe5jJgw5Q5nkSoQ4t/ufhd+B1+M86JjjYFddSy/cgyxJwqOeDgeYXI\nn0m83Z96PpGNEc3053xi6CoO4p+kjqvk8rTYFQX0AQKBgQDoj8q7zHMW6PvkEm63\nswrKjjAmU/XvKfEj4/gkapZI9B9MnSmfOkJuirBLq1VFoy4mnKTswmn/RSy3rq/6\nLJnRBLsO5XwjbvsdA7M5CKdI/5LxuqRfUqQBCzl3TduRF1Iy5+c0/3yt9jaWYNtB\nmwIbqJ0kbtYVp127Z3AETWIMAQKBgQDdXTG1YZhZH2Ia+Zirx8xTnRGVJPbXXlC3\nvqBcXE+NlhaCBB2zoKM9dDqzpEf8/WssFaTavTWinzVQqKqmM0PFJ5BqyIjmq13G\nF25bwFuOVCe4J++WNNbhNeBbMhs5a8wXZLVkD90NeXBP/yG5YWzkyiE5vMfh/PoN\nfUd0ic4UpwKBgQCDbJ85OfTgQZH39aK0FW5HwcrcHh6hpaYsjiwxCDsdxzfY6AgZ\nf6cDKUUvvgdWbz0pfOSHF+cm50S6GPJCAup6AJ5lcLKSo6ktYGXsGUPQMP4ttTgm\n1mDwZhN3pHwspm1Bb2RtwuQGu1ll6h5+GMc8MjF74VcCra5+tZnMFJ8QAQKBgCcs\nrPVadimfgi8f6MLNsv1BGLF6PyzSBhreY2a092cpHoaXz+HQFdN0VEciVZMSDftZ\nQTlsrqc+4aKKltiezemAHPCo2IFp5kh+MQuPuSQxBG50stO0OirU7AV3kpXQ2+dv\n7SHuJMKTsSqXDhLOiQTcOJENNZpquJ3Wg+S91niVAoGASgzPv3U/ODssCZtOo1gP\nFTn8rMGRo+/r7U6swAaDgXDEiU7LkpaARK6nJafGZeqCBAadnXlBtQhGswzUOBy3\n3444NGwJEPoizihLnIqMKQ6Hbf3I3ta5nHb0NgZjRQSClLiaFH6Awwdi7W/7N0WK\nM4FSs3i6bxJypLMFl/yWyOY=\n-----END PRIVATE KEY-----\n",
+  "client_email": "firebase-adminsdk-vhyqj@inventory-management-sys-f1f56.iam.gserviceaccount.com",
+  "client_id": "103021972637554223016",
+  "auth_uri": "https://accounts.google.com/o/oauth2/auth",
+  "token_uri": "https://oauth2.googleapis.com/token",
+  "auth_provider_x509_cert_url": "https://www.googleapis.com/oauth2/v1/certs",
+  "client_x509_cert_url": "https://www.googleapis.com/robot/v1/metadata/x509/firebase-adminsdk-vhyqj%40inventory-management-sys-f1f56.iam.gserviceaccount.com"
+}
