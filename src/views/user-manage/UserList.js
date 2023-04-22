@@ -238,11 +238,11 @@ export default function UserList() {
       icon: <ExclamationCircleFilled />,
       content: "",
       onOk() {
-        console.log("OK");
+        console.log("OK delete");
         deleteUser(item);
       },
       onCancel() {
-        console.log("Cancel");
+        console.log("Cancel delete");
       },
     });
   };
