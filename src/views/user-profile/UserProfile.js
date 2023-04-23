@@ -4,7 +4,6 @@ import UserForm from "../../components/user-manage/UserForm";
 //antd and antd pro
 import { PageHeader } from "@ant-design/pro-layout";
 import { Button, message, Card } from "antd";
-import { DeleteOutlined, EditOutlined, ExclamationCircleFilled, UserAddOutlined, SearchOutlined } from "@ant-design/icons";
 
 //firebase
 import { db } from "../../firebase/firebase-config";

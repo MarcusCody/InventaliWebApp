@@ -82,9 +82,13 @@ export default function UserList() {
     } else {
       index
         .search(searchQuery.trim())
-        .then(({ hits }) => {
+        .then(async ({ hits }) => {
+          const rolesCollection = query(collection(db, "roles"));
+          const rolesSnapshot = await getDocs(rolesCollection);
+          const rolesData = rolesSnapshot.docs.map((doc) => ({ ...doc.data() }));
           const list = hits.map((hit) => {
             let result = hit;
+            result.role = rolesData.filter((role) => hit.roleId === role.id)[0];
             result.id = hit.objectID;
             return result;
           });
@@ -99,12 +103,13 @@ export default function UserList() {
         })
         .then(() => setSekeletonLoading(false))
         .catch((err) => {
+          message.error("Failed to search the user, please try again", 5);
           console.error(err);
         });
     }
   }, [roleId, region, username, searchQuery]);
   const getRegions = async () => {
-    const regionsCollectionRef = query(collection(db, "regions"), orderBy("id"));
+    const regionsCollectionRef = query(collection(db, "regions"), orderBy("title"));
     const querySnapshot = await getDocs(regionsCollectionRef);
     const dataArray = [];
     querySnapshot.forEach((doc) => {
@@ -142,13 +147,12 @@ export default function UserList() {
       dataIndex: "region",
       filters: [...regionList.map((item) => ({ text: item.title, value: item.value })), { text: "Global", value: "Global" }],
       onFilter: (value, item) => {
-        console.log(value);
-        console.log(item.region);
         if (value === "Global") {
           return item.region === "";
         }
         return item.region === value;
       },
+      sorter: (a, b) => a.region.localeCompare(b.region),
       key: "region",
       render: (region) => {
         return <b>{region === "" ? "Global" : region}</b>;
@@ -157,6 +161,11 @@ export default function UserList() {
     {
       title: "Role Name",
       dataIndex: "role",
+      filters: [...roleList.map((item) => ({ text: item.roleName, value: item.roleType }))],
+      sorter: (a, b) => a.roleId - b.roleId,
+      onFilter: (value, item) => {
+        return item.roleId === value;
+      },
       key: "role",
       render: (role) => {
         return role?.roleName;
@@ -166,11 +175,19 @@ export default function UserList() {
       title: "Username",
       dataIndex: "username",
       key: "username",
+      sorter: (a, b) => a.username.localeCompare(b.username),
     },
     {
       title: "User Status",
       dataIndex: "roleState",
       key: "userStatus",
+      filters: [
+        { text: "True", value: true },
+        { text: "False", value: false },
+      ],
+      onFilter: (value, item) => {
+        return item.roleState === value;
+      },
       render: (roleState, item) => {
         return (
           <Switch
@@ -283,10 +300,14 @@ export default function UserList() {
             addUserForm.current.resetFields();
           })
           .catch((error) => {
+            message.error("Error in adding the user, please try again");
+            setIsAddModalOpen(false);
             console.error("Error adding document: ", error);
           });
       })
       .catch((err) => {
+        message.error("Error in adding the user, please try again");
+        setIsAddModalOpen(false);
         console.log(err);
       });
   };
@@ -306,19 +327,19 @@ export default function UserList() {
 
   const updateUserOk = () => {
     updateUserForm.current.validateFields().then((value) => {
-      setIsUpdateModalOpen(false);
-      setDataSource(
-        dataSource.map((item) => {
-          if (item.id === currentItem.id) {
-            return { ...item, ...value, role: roleList.filter((data) => data.id === value.roleId)[0] };
-          }
-          return item;
-        })
-      );
       setIsRegionDisabled(!isRegionDisabled);
       const userRef = doc(db, "users", currentItem.id);
       updateDoc(userRef, value)
         .then(() => {
+          setIsUpdateModalOpen(false);
+          setDataSource(
+            dataSource.map((item) => {
+              if (item.id === currentItem.id) {
+                return { ...item, ...value, role: roleList.filter((data) => data.id === value.roleId)[0] };
+              }
+              return item;
+            })
+          );
           message.success(`User details for ${currentItem.username} updated successfully`, 5);
         })
         .catch((error) => {
@@ -330,6 +351,7 @@ export default function UserList() {
   const handleQueryChange = (event) => {
     setSearchQuery(event.target.value);
   };
+  console.log(dataSource);
   return (
     <Spin spinning={skeletonLoading}>
       <Input
