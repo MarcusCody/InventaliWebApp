@@ -169,7 +169,7 @@ export default function RoleList() {
           <PageHeader title="Role Management List" />
           <Table dataSource={dataSource} columns={columns} rowKey={(item) => item.id}></Table>
         </Skeleton>
-        <Modal title="Access assignment" open={isModalOpen} onOk={handleOk} onCancel={handleCancel}>
+        <Modal title="Access Assignment" open={isModalOpen} onOk={handleOk} onCancel={handleCancel}>
           <Tree checkable treeData={accessList} checkedKeys={currentSelectedAccess} onCheck={onCheck} checkStrictly={true} />
         </Modal>
       </Spin>
