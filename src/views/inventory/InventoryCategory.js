@@ -96,14 +96,14 @@ export default function InventoryCategory() {
   };
 
   const columns = [
-    {
-      title: "ID",
-      dataIndex: "id",
-      key: "id",
-      render: (id) => {
-        return <b>{id}</b>;
-      },
-    },
+    // {
+    //   title: "ID",
+    //   dataIndex: "id",
+    //   key: "id",
+    //   render: (id) => {
+    //     return <b>{id}</b>;
+    //   },
+    // },
     {
       title: "Category Name",
       dataIndex: "title",
