@@ -75,8 +75,9 @@ export default function CreateInventory() {
     getCategory();
     // axios.get("http://localhost:5000/categories").then((res) => setCategoryList(res.data));
   }, []);
-  const inventoryCollectionRef = collection(db, "inventory"); // reference to the collection
+
   const saveInventory = () => {
+    const inventoryCollectionRef = collection(db, "inventory"); // reference to the collection
     try {
       const inventoryFormData = inventoryForm.getFieldValue();
       const addInventoryDetailsFormData = addInventoryDetailsForm.current.getFieldValue();
