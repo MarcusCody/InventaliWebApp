@@ -134,7 +134,8 @@ export default function InventoryCategory() {
     confirm({
       title: (
         <div>
-          Do you want to delete category: <Text strong>{item.title}</Text> ?
+          Do you want to delete category:
+          <b> {item.title}</b>
         </div>
       ),
       icon: <ExclamationCircleFilled />,

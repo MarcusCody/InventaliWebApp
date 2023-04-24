@@ -249,7 +249,7 @@ export default function UserList() {
     confirm({
       title: (
         <div>
-          Do you want to delete user <b>{item.username}</b>
+          Are you do you want to delete user: <b>{item.username}</b>
         </div>
       ),
       icon: <ExclamationCircleFilled />,

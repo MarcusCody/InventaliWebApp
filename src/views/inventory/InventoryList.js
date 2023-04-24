@@ -143,7 +143,11 @@ export default function InventoryList() {
   ];
   const confirmDelete = (item) => {
     confirm({
-      title: `Do you want to delete this inventory item: ${item.itemName}`,
+      title: (
+        <div>
+          Do you want to delete this inventory item: <b>{item.itemName}</b>
+        </div>
+      ),
       icon: <ExclamationCircleFilled />,
       content: "",
       onOk() {
