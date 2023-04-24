@@ -187,7 +187,6 @@ export default function CreateInventory() {
             <Button style={{ margin: "0 8px" }} type="primary" onClick={() => saveInventory()}>
               Save Item
             </Button>
-            <Button>Save as draft</Button>
           </span>
         )}
         {current < 2 && (
