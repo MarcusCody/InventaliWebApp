@@ -62,6 +62,7 @@ export default function InventoryList() {
       .then((data) => setCategory(data))
       .then(() => setLoading(false));
   }, []);
+  console.log(category);
   const columns = [
     {
       title: "Image",
@@ -79,6 +80,7 @@ export default function InventoryList() {
       dataIndex: "itemName",
       key: "itemName",
       align: "left",
+      sorter: (a, b) => a.itemName.localeCompare(b.itemName),
       render: (itemName, item) => {
         return (
           <div style={{ float: "left" }}>
@@ -93,6 +95,10 @@ export default function InventoryList() {
       title: "Category",
       dataIndex: "categoryId",
       key: "categoryId",
+      filters: [...category.map((item) => ({ text: item.title, value: item.id }))],
+      onFilter: (value, item) => {
+        return item.categoryId === value;
+      },
       render: (categoryId) => {
         if (categoryId) {
           if (category.find((obj) => obj.id === categoryId)) {
@@ -109,16 +115,19 @@ export default function InventoryList() {
       title: "Stock On Hand",
       dataIndex: "stock",
       key: "stock",
+      sorter: (a, b) => a.stock - b.stock,
     },
     {
       title: "Reorder Point",
       dataIndex: "reorderPoint",
       key: "reorderPoint",
+      sorter: (a, b) => a.reorderPoint - b.reorderPoint,
     },
     {
       title: "Storage Box No.",
       dataIndex: "storageBoxNo",
       key: "storageBoxNo",
+      sorter: (a, b) => a.storageBoxNo - b.storageBoxNo,
     },
     {
       title: "Function",

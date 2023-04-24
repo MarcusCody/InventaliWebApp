@@ -74,17 +74,20 @@ export default function InventoryCategory() {
     console.log(record);
     setSkeletonLoading(true);
 
-    setCategory(
-      category.map((item) => {
-        if (item.id === record.id) {
-          return { id: item.id, title: record.title, value: record.title };
-        }
-        return item;
-      })
-    );
     const categoryRef = doc(db, "category", record.id);
     await updateDoc(categoryRef, { title: record.title, value: record.title })
-      .then(() => setSkeletonLoading(false))
+      .then(
+        () =>
+          setCategory(
+            category.map((item) => {
+              if (item.id === record.id) {
+                return { id: item.id, title: record.title, value: record.title };
+              }
+              return item;
+            })
+          ),
+        setSkeletonLoading(false)
+      )
       .then(() =>
         message.success(
           <>
