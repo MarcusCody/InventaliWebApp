@@ -125,7 +125,6 @@ export default function RoleList() {
     getRoles().then(() => setSekeletonLoading(false));
   }, []);
   const handleOk = () => {
-    console.log(currentSelectedAccess);
     const roleRef = doc(db, "roles", currentItem.docId);
     updateDoc(roleRef, {
       rights: currentSelectedAccess,
@@ -141,13 +140,13 @@ export default function RoleList() {
                 rights: currentSelectedAccess,
               };
             }
-            console.log(item);
             return item;
           })
         );
         message.success(`Access assignment for role: ${currentItem.roleName} has been successfully updated`, 5);
       })
       .catch((error) => {
+        message.error(`Error updating the access assignment for role: ${currentItem.roleName}`, 5);
         console.error("Error updating document: ", error);
       });
 
