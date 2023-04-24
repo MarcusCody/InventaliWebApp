@@ -142,14 +142,12 @@ export default function AccessList() {
           message.error("Error upading access permission", 5);
           console.error("Error fetching documents: ", error);
         });
-      // axios.patch(`/rights/${item.id}`, { pagePermission: item.pagePermission });
     } else {
       const childrenCollectionRef = collection(db, "children");
       const q = query(childrenCollectionRef, where("id", "==", item.id));
       getDocs(q)
         .then((querySnapshot) => {
           querySnapshot.forEach((docSnapshot) => {
-            // console.log(docSnapshot.id, " => ", docSnapshot.data());
             const docRef = doc(db, "children", docSnapshot.id);
             updateDoc(docRef, { pagePermission: item.pagePermission })
               .then(() => {
@@ -166,7 +164,6 @@ export default function AccessList() {
           message.error("Error upading access permission", 5);
           console.error("Error fetching documents: ", error);
         });
-      // axios.patch(`/children/${item.id}`, { pagePermission: item.pagePermission });
     }
   };
   const confirmDelete = (item) => {
