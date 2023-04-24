@@ -414,9 +414,8 @@ export default function InventoryUpdate() {
             {current === 2 && (
               <span>
                 <Button style={{ margin: "0 8px" }} type="primary" onClick={() => updateInventory()}>
-                  Save Item
+                  Update Item
                 </Button>
-                <Button>Save as draft</Button>
               </span>
             )}
             {current < 2 && (
