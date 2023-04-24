@@ -138,8 +138,9 @@ export default function InventoryUpdate() {
     }
     return e?.fileList;
   };
-  const inventoryDoc = doc(db, "inventory", inventoryId.id);
+
   const updateInventory = async () => {
+    const inventoryDoc = doc(db, "inventory", inventoryId.id);
     try {
       setLoading(true);
       const inventoryFormData = inventoryForm.getFieldValue();
