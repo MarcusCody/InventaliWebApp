@@ -118,6 +118,7 @@ export default function CreateInventory() {
           });
       }
     } catch (error) {
+      message.error("Error adding the inventory item");
       console.log(error);
     }
   };
