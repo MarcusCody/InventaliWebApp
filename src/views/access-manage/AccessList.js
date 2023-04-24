@@ -120,14 +120,12 @@ export default function AccessList() {
   ];
   const switchAccess = async (item) => {
     item.pagePermission = item.pagePermission === 1 ? 0 : 1;
-    // console.log(item.pagePermission);
     if (item.grade === 1) {
       const rightsCollectionRef = collection(db, "rights");
       const q = query(rightsCollectionRef, where("id", "==", item.id));
       getDocs(q)
         .then((querySnapshot) => {
           querySnapshot.forEach((docSnapshot) => {
-            // console.log(docSnapshot.id, " => ", docSnapshot.data());
             const docRef = doc(db, "rights", docSnapshot.id);
             updateDoc(docRef, { pagePermission: item.pagePermission })
               .then(() => {
