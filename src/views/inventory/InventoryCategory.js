@@ -132,7 +132,11 @@ export default function InventoryCategory() {
   ];
   const confirmDelete = (item) => {
     confirm({
-      title: `Do you want to delete category: ${item.title} ?`,
+      title: (
+        <div>
+          Do you want to delete category: <Text strong>{item.title}</Text> ?
+        </div>
+      ),
       icon: <ExclamationCircleFilled />,
       content: "",
       onOk() {
