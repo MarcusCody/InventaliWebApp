@@ -134,7 +134,6 @@ export default function RoleList() {
         setDataSource(
           dataSource.map((item) => {
             if (item.id === currentItem.id) {
-              console.log("mewo", item);
               return {
                 ...item,
                 rights: currentSelectedAccess,
@@ -146,6 +145,7 @@ export default function RoleList() {
         message.success(`Access assignment for role: ${currentItem.roleName} has been successfully updated`, 5);
       })
       .catch((error) => {
+        setIsModalOpen(false);
         message.error(`Error updating the access assignment for role: ${currentItem.roleName}`, 5);
         console.error("Error updating document: ", error);
       });
@@ -168,7 +168,7 @@ export default function RoleList() {
           <PageHeader title="Role Management List" />
           <Table dataSource={dataSource} columns={columns} rowKey={(item) => item.id}></Table>
         </Skeleton>
-        <Modal title="Access Assignment" open={isModalOpen} onOk={handleOk} onCancel={handleCancel}>
+        <Modal title="Access Assignment" open={isModalOpen} onOk={handleOk} onCancel={handleCancel} okText="Confirm Update">
           <Tree checkable treeData={accessList} checkedKeys={currentSelectedAccess} onCheck={onCheck} checkStrictly={true} />
         </Modal>
       </Spin>
