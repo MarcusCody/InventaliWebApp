@@ -22,6 +22,7 @@ export default function InventoryList() {
   const [dataSource, setDataSource] = useState([]);
   const [category, setCategory] = useState([]);
   const [loading, setLoading] = useState(true);
+  const [searchQuery, setSearchQuery] = useState("");
 
   const navigate = useNavigate();
   const getData = async () => {
@@ -170,7 +171,6 @@ export default function InventoryList() {
       message.error(error);
     }
   };
-  const [searchQuery, setSearchQuery] = useState("");
 
   useEffect(() => {
     setLoading(true);
