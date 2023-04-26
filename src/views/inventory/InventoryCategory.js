@@ -22,6 +22,7 @@ export default function InventoryCategory() {
   const [category, setCategory] = useState([]);
   const [skeletonLoading, setSkeletonLoading] = useState(true);
   const [searchQuery, setSearchQuery] = useState("");
+  const addCategoryForm = useRef(null);
   const EditableContext = React.createContext(null);
   const getCategory = async () => {
     const categoryCollectionRef = collection(db, "category"); // reference to the collection
@@ -71,7 +72,6 @@ export default function InventoryCategory() {
   }, [searchQuery]);
 
   const handleSave = async (record) => {
-    console.log(record);
     setSkeletonLoading(true);
 
     const categoryRef = doc(db, "category", record.id);
@@ -233,7 +233,7 @@ export default function InventoryCategory() {
     const categoryRef = collection(db, "category");
     await addDoc(categoryRef, { title: values.title, value: values.title })
       .then(() => getCategory().then((data) => setCategory(data)))
-      .then(() => setSkeletonLoading(false))
+      .then(() => setSkeletonLoading(false), addCategoryForm.current.resetFields())
       .then(() => message.success(`Category '${values.title}' has been added.`, 5))
       .catch((error) => {
         console.error("Error adding document: ", error);
@@ -259,7 +259,7 @@ export default function InventoryCategory() {
         />
         <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between" }}>
           <PageHeader title="Inventory Category List"></PageHeader>
-          <Form onFinish={addCategory}>
+          <Form onFinish={addCategory} ref={addCategoryForm}>
             <Form.Item
               name="title"
               rules={[
