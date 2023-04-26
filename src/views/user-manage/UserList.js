@@ -301,14 +301,13 @@ export default function UserList() {
           })
           .catch((error) => {
             message.error("Error in adding the user, please try again");
-            setIsAddModalOpen(false);
             console.error("Error adding document: ", error);
+            setIsAddModalOpen(false);
           });
       })
       .catch((err) => {
-        message.error("Error in adding the user, please try again");
-        setIsAddModalOpen(false);
-        console.log(err);
+        message.error("Please fill in the required fields to add a user");
+        console.error("Error adding document: ", err);
       });
   };
   const updateUser = (item) => {
@@ -391,6 +390,7 @@ export default function UserList() {
           okText="Add"
           cancelText="Cancel"
           onCancel={() => {
+            addUserForm.current.resetFields();
             setIsAddModalOpen(false);
           }}
           onOk={() => addUser()}
