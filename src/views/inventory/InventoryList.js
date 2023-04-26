@@ -16,6 +16,7 @@ import { useNavigate } from "react-router-dom";
 import algoliasearch from "algoliasearch";
 const client = algoliasearch("8YK780EVWC", "4a879c6e92e69b70b3024428853a3a53");
 const index = client.initIndex("inventory");
+
 const { confirm } = Modal;
 
 export default function InventoryList() {

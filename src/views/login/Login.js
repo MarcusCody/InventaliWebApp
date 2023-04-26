@@ -32,6 +32,10 @@ export default function Login() {
       return;
     }
     const userDoc = querySnapshot.docs[0];
+    if (userDoc.data().roleState === false) {
+      message.error("This account had been suspended. Please contact administrator");
+      return;
+    }
     if (userDoc.data().password === values.password) {
       const rolesRef = collection(db, "roles");
 
