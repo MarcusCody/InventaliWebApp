@@ -22,6 +22,7 @@ const LocalRouterMapping = {
 };
 
 export default function IndexRouter() {
+  const [routeList, setRouteList] = useState([]);
   const getRightsAndChildren = async () => {
     const rightsCollectionRef = query(collection(db, "rights"));
     const childrenCollectionRef = query(collection(db, "children"));
@@ -43,13 +44,9 @@ export default function IndexRouter() {
         console.log("Error getting documents: ", error);
       });
   };
-  const [routeList, setRouteList] = useState([]);
+
   useEffect(() => {
     getRightsAndChildren();
-    // Promise.all([axios.get("/rights"), axios.get("/children")]).then((res) => {
-    //   setRouteList([...res[0].data, ...res[1].data]);
-    //   console.log([...res[0].data, ...res[1].data]);
-    // });
   }, []);
   const loginToken = JSON.parse(localStorage.getItem("token"));
   const checkPagePermission = (item) => {
@@ -62,20 +59,22 @@ export default function IndexRouter() {
     <Routes>
       <Route path="/login" element={LazyLoad("login/Login")} />
       <Route path="/app" element={<AuthComponent>{LazyLoad("sandbox/Sandbox")}</AuthComponent>}>
-        <Route path="" element={<Navigate to={"home"} />} />
-        <Route path="*" element={<AuthComponent>{LazyLoad("noPermission/NoPermission")}</AuthComponent>} />
         {routeList.map((item) => {
           if (checkPagePermission(item) && checkUserPermission(item)) {
             return (
-              <Route
-                path={item.key.slice(1)}
-                key={item.key.slice(1)}
-                element={<AuthComponent>{LazyLoad(LocalRouterMapping[item.key])}</AuthComponent>}
-              />
+              <>
+                <Route
+                  path={item.key.slice(1)}
+                  key={item.key.slice(1)}
+                  element={<AuthComponent>{LazyLoad(LocalRouterMapping[item.key])}</AuthComponent>}
+                />
+              </>
             );
           }
           return null;
         })}
+        <Route path="" element={<Navigate to={"home"} />} />
+        <Route path="*" element={<AuthComponent>{LazyLoad("noPermission/NoPermission")}</AuthComponent>} />
       </Route>
       <Route path="/" element={<Navigate to={"/app"} />} />
       <Route path="*" element={LazyLoad("notFound/NotFound")} />

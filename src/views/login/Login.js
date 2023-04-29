@@ -47,6 +47,7 @@ export default function Login() {
           roleSnapshot.forEach((role) => {
             const userExpandRole = { ...userDoc.data(), id: userDoc.id, role: role.data() };
             localStorage.setItem("token", JSON.stringify(userExpandRole));
+            window.location.replace("/app/home");
             navigate("/app/home");
           });
         })
