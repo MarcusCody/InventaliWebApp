@@ -73,7 +73,6 @@ export default function CreateInventory() {
   };
   useEffect(() => {
     getCategory();
-    // axios.get("http://localhost:5000/categories").then((res) => setCategoryList(res.data));
   }, []);
 
   const saveInventory = () => {
