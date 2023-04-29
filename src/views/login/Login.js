@@ -63,16 +63,6 @@ export default function Login() {
   const onFinish = async (values) => {
     console.log("Received values of form: ", values);
     verifyLogin(values);
-    // axios.get(`/users?username=${values.username}&password=${values.password}&roleState=true&_expand=role`).then((res) => {
-    //   console.log(res.data[0]);
-    //   if (res.data.length === 0) {
-    //     message.error("Wrong username or password. Try again or contact adminstrator to reset password.", 5);
-    //   } else {
-    //     localStorage.setItem("token", JSON.stringify(res.data[0]));
-    //     navigate("/app/home");
-    //     message.success("You have successfully login", 5);
-    //   }
-    // });
   };
   return (
     <div style={{ backgroundColor: "rgb(35, 39, 67)", height: "100vh" }}>
