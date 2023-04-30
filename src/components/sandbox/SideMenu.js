@@ -95,24 +95,7 @@ function SideMenu(props) {
   useEffect(() => {
     const rightsChildren = getRightsEmbedChildren();
     rightsChildren.then((data) => setMenu(data.filter((menu) => menu.title !== "User Profile"))); //The filter is used to remove the user profile menu from the list
-    // axios.get("/rights?_embed=children").then((res) => {
-    //   setMenu(res.data);
-    // });
   }, []);
-  // console.log("ITEMSS", itemss);
-
-  // console.log(
-  //   menu.map((item) =>
-  //     getItem(
-  //       item.title,
-  //       item.key,
-  //       <PieChartOutlined />,
-  //       item.children.map((item) => getItem(item.title, item.key, <PieChartOutlined />, null, null, item.pagePermission)),
-  //       null,
-  //       item.pagePermission
-  //     )
-  //   )
-  // );
 
   const items = menu.map((item) =>
     getItem(
